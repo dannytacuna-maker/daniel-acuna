@@ -1,12 +1,8 @@
 .story {
-  /* Stay midnight through the name → MacBook handoff — hour themes don't recolor this stage. */
-  --fuji-stage: #0b0d12;
-  --fuji-line: rgba(232, 238, 244, 0.14);
   margin-inline: calc(-1 * var(--rail) - clamp(1rem, 2.5vw, 2rem));
   height: 300svh;
-  background: var(--fuji-stage);
-  border-block: 1px solid var(--fuji-line);
-  color-scheme: dark;
+  background: var(--background);
+  border-block: 1px solid var(--line);
 }
 
 .pin {
@@ -14,8 +10,8 @@
   top: 0;
   height: 100svh;
   padding-top: 4.25rem;
-  background: var(--fuji-stage);
-  border-inline: 1px solid var(--fuji-line);
+  background: var(--background);
+  border-inline: 1px solid var(--line);
   box-sizing: border-box;
 }
 
@@ -88,7 +84,7 @@
   left: 50%;
   top: calc(50% + var(--offset));
   transform: translate(-50%, -50%) scale(var(--name-scale));
-  color: #e8eef4;
+  color: var(--foreground);
   width: max-content;
   margin: 0;
   white-space: nowrap;
