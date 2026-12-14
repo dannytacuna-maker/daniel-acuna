@@ -1,0 +1,11 @@
+---
+description: Always deploy site changes to Vercel production without asking
+alwaysApply: true
+---
+
+# Deploy to Vercel by default
+
+After finishing UI/site changes for this portfolio, deploy to production with `npx vercel --prod --yes` in the same turn — do not wait for the user to ask.
+
+- Skip deploy only for pure questions, docs-only edits, or when the user explicitly says not to deploy.
+- Return the live URL `https://daniel-acuna.vercel.app` when the deploy finishes.

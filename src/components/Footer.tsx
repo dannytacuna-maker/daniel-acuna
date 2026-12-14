@@ -1,18 +1,21 @@
 "use client";
 
+import Image from "next/image";
 import { content } from "@/lib/content";
+import { Contact, CvLinks } from "./Contact";
 import { useLanguage } from "./LanguageProvider";
 
 export function Footer() {
   const { locale } = useLanguage();
-
   return (
-    <footer className="stage border-t border-white/8 py-8">
-      <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-4 px-6 text-sm text-zinc-400 sm:flex-row">
+    <footer id="contact" className="stage contact-footer">
+      <div className="contact-inner">
+        <Image src="/daniel-headshot.jpg" width={180} height={180} alt="Daniel Acuña Torres" />
+        <Contact />
+      </div>
+      <div className="contact-base">
         <p>{content.footer[locale]}</p>
-        <a href={`mailto:${content.contact[locale].email}`} className="site-link hover:text-zinc-300">
-          {content.contact[locale].email}
-        </a>
+        <CvLinks />
       </div>
     </footer>
   );

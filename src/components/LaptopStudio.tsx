@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef } from "react";
 import { content, projects } from "@/lib/content";
 import { MacBook } from "./MacBook";
@@ -117,7 +118,7 @@ function WorkReel() {
 
   return (
     <div ref={wrapRef} className="work-reel-wrap" aria-hidden="true">
-      <img className="work-reel-still" src="/work/studio-poster.jpg?v=15682105" alt="" decoding="async" />
+      <Image width={3840} height={2160} unoptimized loading="eager" className="work-reel-still" src="/work/studio-poster.jpg?v=15682105" alt="" decoding="async" />
       <video
         ref={videoRef}
         className="work-reel"

@@ -1,73 +1,96 @@
 "use client";
 
-import { content, cvPaths } from "@/lib/content";
+import { useEffect, useId, useRef, useState } from "react";
+import { Moon, Sun, Sunrise, Sunset } from "lucide-react";
+import { content } from "@/lib/content";
+import { HOURS, hourLabels } from "@/lib/theme";
 import { useLanguage } from "./LanguageProvider";
-import { PillLink } from "./PillLink";
+import { NavIcon } from "./NavIcon";
+import { useTheme } from "./ThemeProvider";
+import { Burn } from "./Burn";
 
-const links = ["work", "experience", "contact"] as const;
+const links = ["work", "about", "contact"] as const;
+const skies = { midnight: Moon, dawn: Sunrise, daylight: Sun, dusk: Sunset };
 
 export function Header() {
   const { locale, setLocale } = useLanguage();
+  const { hour, setHour } = useTheme();
   const nav = content.nav[locale];
-  const hero = content.hero[locale];
+  const es = locale === "es";
+  const [open, setOpen] = useState(false);
+  const menu = useRef<HTMLDivElement>(null);
+  const id = useId();
+  const trigger = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const dismiss = (event: Event) => {
+      const node = event.target as Node;
+      if (!menu.current?.contains(node) && !trigger.current?.contains(node)) setOpen(false);
+    };
+    const escape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+        trigger.current?.focus();
+      }
+    };
+    document.addEventListener("pointerdown", dismiss);
+    document.addEventListener("focusin", dismiss);
+    document.addEventListener("keydown", escape);
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      menu.current?.querySelectorAll("animate").forEach((icon, index) => {
+        icon.beginElementAt(0.35 + index * 0.1);
+      });
+    }
+    return () => {
+      document.removeEventListener("pointerdown", dismiss);
+      document.removeEventListener("focusin", dismiss);
+      document.removeEventListener("keydown", escape);
+    };
+  }, [open]);
+  const Sky = skies[hour];
+  const next = HOURS[(HOURS.indexOf(hour) + 1) % HOURS.length];
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 bg-[#0b0b0c]/55 backdrop-blur-md">
-      <a href="#content" className="skip-link">
-        {nav.skip}
-      </a>
-      <div className="mx-auto max-w-5xl px-6">
-        <div className="flex h-14 items-center justify-between gap-3">
-          <a href="#top" className="site-link shrink-0 text-[13px] tracking-[0.2em] text-zinc-300 uppercase">
-            DA
-          </a>
-
-          <nav
-            aria-label={locale === "es" ? "Principal" : "Primary"}
-            className="hidden items-center gap-6 md:flex"
-          >
-            {links.map((key) => (
-              <a key={key} href={`#${key}`} className="site-link text-[13px] text-zinc-400">
-                {nav[key]}
-              </a>
-            ))}
-            <div className="flex items-center gap-2 pl-1">
-              <PillLink href="#about" label={hero.about} variant="primary" size="sm" />
-              <PillLink href={cvPaths[locale]} label={hero.cv} variant="secondary" size="sm" external />
-            </div>
-          </nav>
-
-          <div className="flex items-center gap-1" role="group" aria-label={locale === "es" ? "Idioma" : "Language"}>
-            {(["en", "es"] as const).map((lang) => (
-              <button
-                key={lang}
-                type="button"
-                onClick={() => setLocale(lang)}
-                aria-pressed={locale === lang}
-                className={`site-link inline-flex min-h-11 min-w-11 items-center justify-center text-[11px] tracking-wider uppercase ${
-                  locale === lang ? "text-white" : "text-zinc-400"
-                }`}
-              >
-                {lang}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <nav
-          aria-label={locale === "es" ? "Secciones" : "Sections"}
-          className="flex items-center gap-3 overflow-x-auto pb-3 text-[13px] text-zinc-400 md:hidden"
-        >
-          {links.map((key) => (
-            <a key={key} href={`#${key}`} className="site-link shrink-0 py-1">
-              {nav[key]}
-            </a>
-          ))}
-          <div className="ml-auto flex shrink-0 items-center gap-2">
-            <PillLink href="#about" label={hero.about} variant="primary" size="sm" />
-            <PillLink href={cvPaths[locale]} label={hero.cv} variant="secondary" size="sm" external />
-          </div>
+    <header className="site-header">
+      <a href="#content" className="skip-link">{nav.skip}</a>
+      <a href="#top" className="site-brand">DA</a>
+      <div className="rail-tools">
+        <button type="button" className="hour-cycle" onClick={() => setHour(next)}
+          aria-label={(es ? "Cambiar a " : "Switch to ") + hourLabels[next][locale]}
+          title={hourLabels[hour][locale]}>
+          <Sky key={hour} size={19} strokeWidth={1.6} />
+        </button>
+        {(["en", "es"] as const).map(lang => (
+          <button key={lang} type="button" className="lang" aria-pressed={lang === locale}
+            onClick={() => setLocale(lang)}>{lang}</button>
+        ))}
+        <button type="button" className="rail-menu-trigger" ref={trigger} onClick={() => setOpen(value => !value)}
+          aria-expanded={open} aria-controls={id}
+          aria-label={open ? (es ? "Cerrar menú" : "Close menu") : (es ? "Abrir menú" : "Open menu")}>
+          <span aria-hidden="true">{Array.from({ length: 9 }, (_, i) => <i key={i} />)}</span>
+        </button>
+      </div>
+      <div aria-hidden="true" className="menu-shade" data-open={open} />
+      <div id={id} ref={menu} className="rail-menu-panel" inert={!open} aria-hidden={!open}>
+        <Burn panel active={open} />
+        <nav aria-label={es ? "Secciones" : "Sections"}>
+          {links.map(key => <NavIcon key={key} kind={key} label={nav[key]} href={"#" + key}
+            onNavigate={() => setOpen(false)} />)}
         </nav>
+        <div className="rail-menu-hour" role="group" aria-label={es ? "Hora" : "Hour"}>
+          {HOURS.map(value => {
+            const Icon = skies[value];
+            return (
+              <button type="button" key={value} aria-pressed={value === hour}
+                aria-label={hourLabels[value][locale]}
+                title={hourLabels[value][locale]}
+                onClick={() => { setOpen(false); setHour(value); }}>
+                <Icon size={22} strokeWidth={1.5} />
+              </button>
+            );
+          })}
+        </div>
       </div>
     </header>
   );

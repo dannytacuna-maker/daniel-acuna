@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef } from "react";
 
 export function HeroReel() {
@@ -44,7 +45,7 @@ export function HeroReel() {
 
   return (
     <div ref={wrapRef} className="vx-hero-visual" aria-hidden="true">
-      <img className="vx-hero-still" src="/vetexpress/hero-poster.jpg?v=gsd" alt="" decoding="async" />
+      <Image width={3840} height={2160} unoptimized loading="eager" className="vx-hero-still" src="/vetexpress/hero-poster.jpg?v=gsd" alt="" decoding="async" />
       <video
         ref={videoRef}
         className="vx-hero-reel"

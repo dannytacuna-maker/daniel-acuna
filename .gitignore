@@ -40,10 +40,22 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-.vercel
-
 # Reel recording temps
 scripts/.reel-tmp/
 scripts/tmp-frames/
 public/projects/*-frame-check.jpg
 public/projects/*-src-frame.jpg
+
+# Original design exports and private planning documents
+/FUJI MACBOOK ASSETS/
+/FUJI MACBOOK ASSETS V2/
+/TEMPLE ASSETS/
+/REFERENCES/
+/promo-reel-source.zip
+/samurai-temple-heroes.zip
+/CURSOR FILES/*
+!/CURSOR FILES/changelog-*.md
+!/CURSOR FILES/ink-ridges-integration.md
+
+# Retired preview files, replaced by public/showcase
+/public/fuji/preview-*.mp4

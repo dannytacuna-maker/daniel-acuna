@@ -100,23 +100,30 @@ function Iphone({
     return clone;
   }, [source]);
 
-  const colorMap = useTexture(`${MAPS}/color.jpg`);
-  const normalMap = useTexture(`${MAPS}/normal.png`);
-  const roughnessMap = useTexture(`${MAPS}/roughness.jpg`);
-  const metalnessMap = useTexture(`${MAPS}/metalness.jpg`);
-  const aoMap = useTexture(`${MAPS}/ao.jpg`);
-  const posterMap = useTexture(project.poster);
+  const colorMapSource = useTexture(`${MAPS}/color.jpg`);
+  const normalMapSource = useTexture(`${MAPS}/normal.png`);
+  const roughnessMapSource = useTexture(`${MAPS}/roughness.jpg`);
+  const metalnessMapSource = useTexture(`${MAPS}/metalness.jpg`);
+  const aoMapSource = useTexture(`${MAPS}/ao.jpg`);
+  const posterMapSource = useTexture(project.poster);
   const videoMap = useHeroVideo(project.reel);
 
   const group = useRef<THREE.Group>(null);
   const baseY = side === "left" ? 0.38 : -0.38;
 
   useLayoutEffect(() => {
+    const colorMap = colorMapSource.clone();
+    const normalMap = normalMapSource.clone();
+    const roughnessMap = roughnessMapSource.clone();
+    const metalnessMap = metalnessMapSource.clone();
+    const aoMap = aoMapSource.clone();
+    const posterMap = posterMapSource.clone();
     colorMap.colorSpace = THREE.SRGBColorSpace;
     posterMap.colorSpace = THREE.SRGBColorSpace;
     posterMap.wrapS = THREE.ClampToEdgeWrapping;
     posterMap.wrapT = THREE.ClampToEdgeWrapping;
     posterMap.flipY = false;
+    posterMap.needsUpdate = true;
 
     [colorMap, normalMap, roughnessMap, metalnessMap, aoMap].forEach((map) => {
       map.wrapS = THREE.RepeatWrapping;
@@ -170,10 +177,11 @@ function Iphone({
 
     return () => {
       videoEl?.removeEventListener("playing", swapToVideo);
+      for (const map of [colorMap, normalMap, roughnessMap, metalnessMap, aoMap, posterMap]) map.dispose();
       chassis.dispose();
       screen.dispose();
     };
-  }, [aoMap, colorMap, metalnessMap, normalMap, posterMap, roughnessMap, scene, videoMap]);
+  }, [colorMapSource, normalMapSource, roughnessMapSource, metalnessMapSource, aoMapSource, posterMapSource, scene, videoMap]);
 
   useFrame((state) => {
     const node = group.current;
@@ -206,14 +214,16 @@ function Iphone({
 }
 
 function CameraRig() {
-  const { camera, size } = useThree();
+  const get = useThree(state => state.get);
+  const compact = useThree(state => state.size.width < 760);
   useLayoutEffect(() => {
-    camera.position.set(0, 0.16, size.width < 760 ? 4.6 : 3.2);
+    const { camera } = get();
+    camera.position.set(0, 0.16, compact ? 4.6 : 3.2);
     if ("fov" in camera) {
-      camera.fov = size.width < 760 ? 36 : 32;
+      camera.fov = compact ? 36 : 32;
       camera.updateProjectionMatrix();
     }
-  }, [camera, size.width]);
+  }, [get, compact]);
   return null;
 }
 

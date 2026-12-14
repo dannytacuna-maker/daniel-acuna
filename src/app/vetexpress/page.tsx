@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Agenda } from "./Agenda";
 import { HeroChrome } from "./HeroChrome";
 import { HeroReel } from "./HeroReel";
@@ -17,7 +18,7 @@ export default function VetexpressPage() {
       <HeroChrome />
       <header className="vx-nav">
         <a className="vx-brand" href="#top">
-          <img src="/vetexpress/logo.png" alt="" width={52} height={52} />
+          <Image src="/vetexpress/logo.png" alt="" width={52} height={52} />
           VETEXPRESS
         </a>
         <nav className="vx-nav-links" aria-label="Secciones">
@@ -80,7 +81,7 @@ export default function VetexpressPage() {
               </svg>
               {steps.map((step, index) => (
                 <article className="vx-path-card" key={step.title}>
-                  <img src={step.photo} alt={step.alt} />
+                  <Image src={step.photo} width={step.width} height={1024} sizes="(max-width: 720px) 100vw, 33vw" alt={step.alt} />
                   <span className="vx-path-num">{index + 1}</span>
                   <b>{step.title}</b>
                   <p>{step.body}</p>
@@ -149,7 +150,7 @@ export default function VetexpressPage() {
             </p>
             <div className="vx-clinic-grid">
               <article className="vx-clinic-card">
-                <img src="/vetexpress/counter.png" alt="Recepción VETEXPRESS" />
+                <Image src="/vetexpress/counter.png" width={819} height={1024} sizes="(max-width: 720px) 100vw, 50vw" alt="Recepción VETEXPRESS" />
                 <div>
                   <b>Mostrador y farmacia</b>
                   <span>
@@ -159,7 +160,7 @@ export default function VetexpressPage() {
                 </div>
               </article>
               <article className="vx-clinic-card">
-                <img src="/vetexpress/reception.png" alt="Paciente en el mostrador" />
+                <Image src="/vetexpress/reception.png" width={816} height={1024} sizes="(max-width: 720px) 100vw, 50vw" alt="Paciente en el mostrador" />
                 <div>
                   <b>Pacientes en sala</b>
                   <span>El costo extra de domicilio se confirma por WhatsApp al agendar.</span>
@@ -221,18 +222,21 @@ export default function VetexpressPage() {
 const steps = [
   {
     photo: "/vetexpress/exam.png",
+    width: 818,
     alt: "Consulta en la clínica VETEXPRESS",
     title: "Eliges zona y servicio",
     body: "Santa Tecla, Merliot, la clínica, u otra zona para coordinar.",
   },
   {
     photo: "/vetexpress/reception.png",
+    width: 816,
     alt: "Mascota en recepción",
     title: "Se arma el mensaje",
     body: "Nombre, mascota, día y notas — sin copiar y pegar.",
   },
   {
     photo: "/vetexpress/floor.png",
+    width: 682,
     alt: "Paciente en la clínica",
     title: "La cita sale al teléfono",
     body: "WhatsApp abre con los datos al 7925-2537.",

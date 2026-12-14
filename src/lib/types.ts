@@ -1,4 +1,16 @@
-﻿export type Locale = "en" | "es";
+export type Locale = "en" | "es";
+
+export type SkillToolId =
+  | "nextjs"
+  | "react"
+  | "typescript"
+  | "tailwind"
+  | "vercel"
+  | "github"
+  | "figma"
+  | "claude"
+  | "codex"
+  | "cursor";
 
 export type HeroChrome = {
   theme: "ssc" | "countme" | "ontrack" | "ontrack-ops" | "firmus" | "rio";
@@ -26,27 +38,58 @@ export type Project = {
   heroChrome: HeroChrome;
 };
 
-export type Experience = {
-  role: Record<Locale, string>;
-  org: Record<Locale, string>;
-  period: string;
-  location?: Record<Locale, string>;
-  bullets: Record<Locale, string[]>;
-};
-
 export type SiteContent = {
   nav: Record<Locale, Record<string, string>>;
   hero: Record<
     Locale,
-    { title: string; role: string; line: string; skills: string[]; about: string; cv: string }
+    {
+      title: string;
+      tagline: string;
+      support: string;
+      primaryCta: string;
+      secondaryCta: string;
+      about: string;
+      cv: string;
+    }
   >;
   about: Record<
     Locale,
     { title: string; paragraphs: string[]; highlights: { label: string; value: string }[] }
   >;
-  work: Record<Locale, { title: string; subtitle: string; visit: string }>;
-  experience: Record<Locale, { title: string; subtitle: string }>;
-  skills: Record<Locale, { title: string; groups: { label: string; items: string[] }[] }>;
+  work: Record<
+    Locale,
+    {
+      title: string;
+      subtitle: string;
+      visit: string;
+      sitesTitle: string;
+      sitesSubtitle: string;
+      nimbus: {
+        badge: string;
+        category: string;
+        title: string;
+        description: string;
+        statusNote: string;
+        cta: string;
+        windowLabel: string;
+      };
+    }
+  >;
+  skills: Record<
+    Locale,
+    {
+      stackTitle: string;
+      stackSupport: string;
+      stackIdle: string;
+      tools: {
+        id: SkillToolId;
+        group: "production" | "ai";
+        groupLabel: string;
+        name: string;
+        role: string;
+      }[];
+    }
+  >;
   contact: Record<
     Locale,
     {
@@ -59,7 +102,6 @@ export type SiteContent = {
       phone: string;
       linkedin: string;
       linkedinLabel: string;
-      location: string;
     }
   >;
   footer: Record<Locale, string>;

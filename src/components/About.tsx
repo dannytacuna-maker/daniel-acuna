@@ -8,23 +8,23 @@ export function About() {
   const about = content.about[locale];
 
   return (
-    <section id="about" className="stage border-t border-white/8 py-24">
+    <section id="about" className="stage border-t border-[var(--line)] py-24">
       <div className="mx-auto max-w-5xl px-6">
         <div className="grid gap-12 lg:grid-cols-[200px_1fr]">
-          <h2 className="text-sm tracking-[0.16em] text-zinc-400 uppercase">{about.title}</h2>
+          <h2 className="text-sm tracking-[0.16em] text-[var(--muted)] uppercase">{about.title}</h2>
           <div className="max-w-2xl space-y-5">
             {about.paragraphs.map((paragraph) => (
-              <p key={paragraph.slice(0, 40)} className="text-[17px] leading-[1.65] text-zinc-400">
+              <p key={paragraph.slice(0, 40)} className="text-[17px] leading-[1.65] text-[var(--muted)]">
                 <EmphasizedText text={paragraph} />
               </p>
             ))}
           </div>
         </div>
-        <dl className="mt-16 grid gap-8 border-t border-white/8 pt-10 sm:grid-cols-2 lg:grid-cols-4">
+        <dl className="mt-16 grid gap-8 border-t border-[var(--line)] pt-10 sm:grid-cols-3">
           {about.highlights.map((item) => (
             <div key={item.label}>
-              <dt className="text-[11px] tracking-[0.16em] text-zinc-400 uppercase">{item.label}</dt>
-              <dd className="mt-2 text-sm text-zinc-300">{item.value}</dd>
+              <dt className="text-[11px] tracking-[0.16em] text-[var(--muted)] uppercase">{item.label}</dt>
+              <dd className="mt-2 text-sm text-[var(--foreground)]">{item.value}</dd>
             </div>
           ))}
         </dl>
@@ -41,7 +41,7 @@ function EmphasizedText({ text }: { text: string }) {
         const emphasized = part.match(/^\*\*([^*]+)\*\*$/);
         if (emphasized) {
           return (
-            <strong key={index} className="font-medium text-zinc-200">
+            <strong key={index} className="font-medium text-[var(--foreground)]">
               {emphasized[1]}
             </strong>
           );
